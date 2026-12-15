@@ -3,12 +3,7 @@ arr = list(map(int, input().split()))
 queries = [int(input()) for _ in range(m)]
 
 # Please write your code here.
-from collections import defaultdict
-
-alphas = defaultdict(int)
-for a in arr:
-    alphas[a] += 1
-
+from bisect import bisect_left, bisect_right
 for q in queries:
-    print(alphas[q])
+    print(bisect_right(arr, q) - bisect_left(arr, q))
 
